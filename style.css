@@ -1,0 +1,189 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    --cor-primaria: #0077b5;
+    --cor-secundaria: #333;
+    --cor-fundo: #b8b4b4;
+    --cor-texto: #121111;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* --- SELETOR DE IDIOMA --- */
+.seletor-idioma {
+    background-color: #eee;
+    text-align: right;
+    padding: 10px 20px;
+}
+
+.btn-lang {
+    border: 1px solid #ccc;
+    background: white;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-left: 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.btn-lang:hover, .btn-lang.ativo {
+    background-color: var(--cor-primaria);
+    color: white;
+    border-color: var(--cor-primaria);
+}
+
+/* --- LÓGICA DE EXIBIÇÃO DE IDIOMA --- */
+/* Por padrão, escondemos o inglês */
+.lang-en { display: none; }
+
+/* Quando o body tiver a classe 'en-mode', escondemos PT e mostramos EN */
+body.en-mode .lang-pt { display: none; }
+body.en-mode .lang-en { display: block; }
+
+/* --- CABEÇALHO --- */
+header {
+    background-color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.resumo-profissional {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    font-size: 1.1em;
+}
+
+/* --- GALERIA (GRID) --- */
+.container-projetos {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+
+/* Galeria responsiva */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* --- CARTÃO DO PROJETO --- */
+.cartao-projeto {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative; /* necessário para o badge */
+}
+
+.cartao-projeto:hover {
+    transform: translateY(-5px);
+}
+
+/* Título do cartão */
+.cartao-projeto h3 {
+    margin-top: 0;
+    color: var(--cor-primaria);
+}
+
+/* --- BOTÕES --- */
+.btn {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #005582;
+}
+
+.btn-repo {
+    background-color: #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- RODAPÉ --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #333;
+    color: #fff;
+}
+
+.botoes-contato {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-contato {
+    background-color: #fff;
+    color: #333;
+}
+
+.btn-contato:hover {
+    background-color: #ddd;
+}
+
+/* --- DESTAQUE AUTOMÁTICO: 3 ÚLTIMOS PROJETOS --- */
+/* Estiliza automaticamente os primeiros 3 cartões da galeria */
+.galeria .cartao-projeto:nth-child(-n+3) {
+    border: 2px solid var(--cor-primaria);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+}
+
+/* Badge "Último" no canto superior direito dos 3 primeiros */
+.galeria .cartao-projeto:nth-child(-n+3)::after {
+    content: "Último";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* Aumenta ligeiramente o destaque do título nos cartões destacados */
+.galeria .cartao-projeto:nth-child(-n+3) h3 {
+    font-size: 1.05rem;
+}
+
+/* Ajuste para garantir boa leitura em telas pequenas */
+@media (max-width:1000px){
+    .galeria{grid-template-columns:repeat(2, 1fr);}
+}
+
+@media (max-width:640px){
+    .galeria{grid-template-columns:1fr;}
+    .container-projetos::before { font-size: 1.25rem; margin-bottom: 12px; }
+    .galeria .cartao-projeto:nth-child(-n+3)::after { top: 10px; right: 10px; padding: 5px 7px; font-size: 0.75rem; }
+}
