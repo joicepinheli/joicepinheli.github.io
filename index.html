@@ -4,89 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Joice Pinheli — Portfólio</title>
-  <meta name="description" content="Portfólio de Joice Pinheli — Analista de QA, automação, APIs, dados e monitoramento." />
+  <meta name="description" content="Portfólio de Joice Pinheli — Analista de QA, automação, APIs e dados." />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* Pequenas regras locais para os botões de contato e seletor de idioma no header */
-    .header-actions {
-      display:flex;
-      gap:12px;
-      align-items:center;
-      margin-top:12px;
-      flex-wrap:wrap;
-      justify-content:center;
-    }
-
-    .contact-cta { display:flex; gap:10px; align-items:center; }
-
-    .btn-linkedin, .btn-email {
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 14px;
-      border-radius:8px;
-      text-decoration:none;
-      font-weight:600;
-      border: none;
-      cursor:pointer;
-    }
-
-    .btn-linkedin {
-      background: linear-gradient(90deg,#0a66c2,#0077b5);
-      color:#fff;
-      box-shadow: 0 6px 18px rgba(10,102,194,0.18);
-    }
-
-    .btn-email {
-      background: linear-gradient(90deg,#ff7a59,#ff5a8f);
-      color:#fff;
-      box-shadow: 0 6px 18px rgba(255,90,143,0.12);
-    }
-
-    .btn-linkedin:hover { transform: translateY(-2px); }
-    .btn-email:hover { transform: translateY(-2px); }
-
-    /* Seletor de idioma (visível no topo e no header) */
-    .lang-toggle {
-      display:flex;
-      gap:6px;
-      align-items:center;
-    }
-    .lang-toggle .btn-lang {
-      padding:6px 10px;
-      border-radius:6px;
-      border:1px solid rgba(0,0,0,0.08);
-      background:#fff;
-      cursor:pointer;
-      font-weight:600;
-    }
-    .lang-toggle .btn-lang.ativo {
-      background:#222;
-      color:#fff;
-      border-color:transparent;
-    }
-
-    /* Ajustes responsivos rápidos */
-    @media (max-width:640px){
-      .header-actions { flex-direction:column; gap:8px; }
-      .contact-cta { width:100%; justify-content:center; }
-    }
-  </style>
 </head>
 <body>
   <!-- Seletor de idioma no topo -->
-<!-- Botões de idioma no canto superior direito (PT / EN) -->
   <div class="top-right-lang" aria-label="Trocar idioma">
-    <button class="btn-lang ativo" id="btn-pt-top" type="button">PT</button>
-    <button class="btn-lang" id="btn-en-top" type="button">EN</button>
-  </div>
-
-  <!-- Seletor de idioma (mantido para compatibilidade com header) -->
-  <div class="seletor-idioma" role="region" aria-label="Seletor de idioma" style="display:none;">
-    <div class="lang-toggle" aria-hidden="false">
-      <button class="btn-lang ativo lang-pt" id="btn-pt-top-hidden" type="button">PT</button>
-      <button class="btn-lang lang-en" id="btn-en-top-hidden" type="button">EN</button>
-    </div>
+    <button class="btn-lang ativo" id="btn-pt" type="button">🇧🇷 PT</button>
+    <button class="btn-lang" id="btn-en" type="button">🇺🇸 EN</button>
   </div>
 
   <!-- Cabeçalho -->
@@ -101,45 +26,23 @@
     </p>
 
     <div class="header-actions">
-      <!-- Botões estilizados de contato -->
       <div class="contact-cta" role="navigation" aria-label="Contato">
-        <a id="linkedin-btn" class="btn-linkedin" href="https://www.linkedin.com/in/joicepinheli/" target="_blank" rel="noopener">
-          <!-- ícone simples via SVG inline -->
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.5h5V24H0V8.5zM8.5 8.5h4.78v2.07h.07c.66-1.25 2.28-2.57 4.7-2.57 5.03 0 5.96 3.31 5.96 7.61V24h-5V16.5c0-1.79-.03-4.09-2.5-4.09-2.5 0-2.88 1.95-2.88 3.98V24h-5V8.5z" fill="#fff"/>
-          </svg>
-          <span id="linkedin-label">LinkedIn</span>
+        <a class="btn-linkedin" href="https://www.linkedin.com/in/joicepinheli/" target="_blank" rel="noopener">
+          LinkedIn
         </a>
-
-        <a id="email-btn" class="btn-email" href="mailto:joicemagda@gmail.com">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-            <path d="M2 4h20v16H2z" fill="rgba(255,255,255,0.12)"/>
-            <path d="M3 6l9 6 9-6" stroke="#fff" stroke-width="1.2" fill="none"/>
-          </svg>
-          <span id="email-label">E‑mail</span>
+        <a class="btn-email" href="mailto:joicemagda@gmail.com">
+          Email
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Projetos: Destaque automático (3 primeiros) + carregamento dinâmico -->
-  <main>
-    <section class="container-projetos" aria-labelledby="ultimos-projetos-title">
-      <h2 id="ultimos-projetos-title" class="visually-hidden">Meus Projetos</h2>
-
-      <div id="galeria" class="galeria" aria-live="polite">
-        <!-- Os três projetos em destaque serão inseridos via JavaScript primeiro -->
-      </div>
-
-      <div id="loading" class="muted">Carregando projetos...</div>
-    </section>
-  </main>
-
-  <!-- Rodapé -->
-  <footer>
-    <p class="lang-pt">© <span id="ano"></span> Joice Pinheli — <a href="https://github.com/joicepinheli" target="_blank" rel="noopener" style="color:inherit;">GitHub</a></p>
-    <p class="lang-en" style="display:none;">© <span id="ano-en"></span> Joice Pinheli — <a href="https://github.com/joicepinheli" target="_blank" rel="noopener" style="color:inherit;">GitHub</a></p>
-  </footer>
+  <!-- Seção de Projetos -->
+  <section id="projetos">
+    <h2 class="lang-pt">Projetos Recentes</h2>
+    <h2 class="lang-en" style="display:none;">Recent Projects</h2>
+    <div class="lista-projetos"></div>
+  </section>
 
   <script src="script.js"></script>
 </body>
